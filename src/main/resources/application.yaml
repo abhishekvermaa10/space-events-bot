@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: space-events-bot
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN}
+    username: space_events_bot
+apod:
+  url: https://science.nasa.gov/wp-json/wp/v2/apod-basic/
+launches:
+  url: https://fdo.rocketlaunch.live/json/launches/next/5
+asteroids:
+  url: https://api.nasa.gov/neo/rest/v1/feed
+  apiKey: ${NASA_API_KEY}
+news:
+  url: https://api.spaceflightnewsapi.net/v4/articles/
+app:
+  timezone: ${APP_TIMEZONE:America/New_York}
+  subscribers:
+    file: ${SUBSCRIBERS_FILE:./data/subscribers.json}
+logging:
+  file:
+    name: logs/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/${spring.application.name}.%d{yyyy-MM-dd}.%i.log
+      max-history: 10
+      max-file-size: 50MB
+  level:
+    root: INFO
+    org.springframework: WARN
+    org.telegram: WARN
+    com.abhishekvermaa10: INFO
